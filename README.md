@@ -56,7 +56,7 @@ The default mappings assume QUERTZ as the keyboard layout. See below for how to 
 | fugitive.refresh              | g r                   | Refresh the git status                                 |
 | fugitive.toggleView           | g t                   | Toggle between the tree and list view                  |
 | fugitive.toggleDirectory      | g f                   | Open/Close a directory fold in tree view               |
-| fugitive.setRepository        |                       | Switch between multiple subrepositories                |
+| fugitive.setRepository        | g w                   | Switch between multiple subrepositories                |
 | fugitive.diffview             |                       | Fugitive: Open DiffView                                |
 | fugitive.diffviewChooseBranch |                       | Fugitive: Open DiffView and Choose Branch              |
 | fugitive.diffviewOpenFile     | o                     | Enters a file in DiffView                              |

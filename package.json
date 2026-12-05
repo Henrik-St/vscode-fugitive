@@ -243,6 +243,11 @@
                 "when": "(vim.mode == 'Normal' || !vim.mode) && resourceScheme == fugitive && editorTextFocus"
             },
             {
+                "command": "fugitive.setRepo",
+                "key": "g w",
+                "when": "(vim.mode == 'Normal' || !vim.mode) && resourceScheme == fugitive && editorTextFocus"
+            },
+            {
                 "command": "fugitive.openFile",
                 "key": "shift+o",
                 "when": "(vim.mode == 'Normal' || !vim.mode) && resourceScheme == fugitive && editorTextFocus"
