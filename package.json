@@ -397,7 +397,7 @@
         "format": "prettier . --check",
         "watch": "tsc -watch -p ./",
         "tag": "git tag $npm_package_version",
-        "test": "vscode-test",
+        "test": "pnpm run compile && vscode-test",
         "test-install": "pnpm run vscode:package && code --install-extension $(ls ./*.vsix) && rm $(ls ./*.vsix)"
     },
     "devDependencies": {

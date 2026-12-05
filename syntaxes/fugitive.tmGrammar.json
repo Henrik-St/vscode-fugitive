@@ -3,7 +3,11 @@
     "patterns": [
         {
             "name": "keyword.control.titles",
-            "match": "^Head|^Merge|^Help|(?<=^Merge )Changes|^Untracked|^Unstaged|^Staged|^Unpushed|^Unpublished|^Changed.Files|^DiffView"
+            "match": "^Repo|^Head|^Merge|^Help|(?<=^Merge )Changes|^Untracked|^Unstaged|^Staged|^Unpushed|^Unpublished|^Changed.Files|^DiffView"
+        },
+        {
+            "name": "variable.parameter",
+            "match": "(?<=Repo:) .*"
         },
         {
             "name": "variable.parameter",

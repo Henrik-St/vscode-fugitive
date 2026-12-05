@@ -1,3 +1,4 @@
+import { basename } from "path";
 import { GIT, LOGGER } from "./extension";
 import { TreeModel } from "./tree-model";
 import { GitWrapper } from "./git-wrapper";
@@ -37,6 +38,8 @@ export class UIModel {
         } else if (this.git.repo.state.HEAD?.commit) {
             head += " at " + this.git.repo.state.HEAD.commit.slice(0, 8);
         }
+        const repo_name = basename(this.git.repo.rootUri.fsPath);
+        new_ui_model.push([{ type: "RepoUI" }, `Repo: ${repo_name}`]);
         new_ui_model.push([{ type: "HeadUI" }, `Head: ${head}`]);
 
         if (this.git.repo.state.rebaseCommit) {
@@ -210,7 +213,7 @@ export class UIModel {
                 a.type === "StagedHeader" ||
                 a.type === "UnpushedHeader"
         );
-        index = contains_category ? 4 : 0;
+        index = contains_category ? 5 : 0;
         return index;
     }
 
@@ -232,6 +235,7 @@ export class UIModel {
             const res = this.index(i)[0];
             const type = res.type;
             if (
+                type === "RepoUI" ||
                 type === "HeadUI" ||
                 type === "MergeUI" ||
                 type === "HelpUI" ||
@@ -275,6 +279,7 @@ export class UIModel {
             const res = this.index(i)[0];
             const type = res.type;
             if (
+                type === "RepoUI" ||
                 type === "HeadUI" ||
                 type === "MergeUI" ||
                 type === "HelpUI" ||

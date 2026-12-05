@@ -1,6 +1,7 @@
 import * as assert from "assert";
 import * as vscode from "vscode";
 import { execSync } from "child_process";
+import { basename } from "path";
 import { cmdAtLine, wait } from "./utils.test";
 import {
     close,
@@ -68,6 +69,14 @@ suite("Extension Test Suite", () => {
     const extension = vscode.extensions.getExtension("hnrk-str.vscode-fugitive");
     test("Extension is loaded", () => {
         assert.ok(extension, "Extension hnrk-str.vscode-fugitive is not loaded");
+    });
+
+    test("Selected repository is shown in the header", () => {
+        const document = vscode.window.activeTextEditor?.document;
+        const repo_header = document?.lineAt(0).text;
+        const head_header = document?.lineAt(1).text;
+        assert.strictEqual(repo_header, `Repo: ${basename(test_repo_path!)}`);
+        assert.ok(head_header?.startsWith("Head: "), "HEAD is not shown after the repository name");
     });
 
     test("Latest diff refresh wins", async () => {
