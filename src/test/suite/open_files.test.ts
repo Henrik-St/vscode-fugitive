@@ -20,15 +20,14 @@ export async function gitIgnore(): Promise<void> {
     await cmd("fugitive.open");
 }
 
-/** --------- Expected Document content -----------
-    ...
-    09: Unstaged (1):
-    10: M unstaged.txt
-    11: 
-    ...
- */
 export async function openDiff(): Promise<void> {
-    cmdAtLine(10, "fugitive.openDiff");
+    const document = await getDocument();
+    const line = document
+        .getText()
+        .split("\n")
+        .findIndex((text) => text.endsWith("unstaged.txt"));
+    assert.notStrictEqual(line, -1, "Unstaged file is not shown");
+    await cmdAtLine(line, "fugitive.openDiff");
     await wait(500);
     const editor = vscode.window.activeTextEditor;
     assert.ok(editor, "No active text editor after executing fugitive.openDiff command");
@@ -38,14 +37,14 @@ export async function openDiff(): Promise<void> {
     await getDocument(); // assert again that fugitive is active
 }
 
-/** --------- Expected Document content -----------
-    ...
-    12: Staged (1):
-    13: M staged.txt
-    ...
- */
 export async function openFile(): Promise<void> {
-    cmdAtLine(13, "fugitive.openFile");
+    const document = await getDocument();
+    const line = document
+        .getText()
+        .split("\n")
+        .findIndex((text) => text.endsWith("staged.txt"));
+    assert.notStrictEqual(line, -1, "Staged file is not shown");
+    await cmdAtLine(line, "fugitive.openFile");
     await wait(500);
     const editor = vscode.window.activeTextEditor;
     assert.ok(editor, "No active text editor after executing fugitive.openDiff command");

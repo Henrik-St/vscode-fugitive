@@ -83,7 +83,7 @@ export class TreeModel {
     }
 
     private _treeToModel(tree: FileTree, depth: number, type: ChangeType["type"], result: UIModelItem[]): void {
-        for (const [label, e] of tree.children.entries()) {
+        for (const [, e] of tree.children.entries()) {
             if (e.type === "Tree") {
                 const open_symbol = this.isClosedDirectory(e, type) ? MenuSymbol.CLOSED : MenuSymbol.OPEN;
                 const ui_text = "  ".repeat(depth) + open_symbol + " " + e.name;

@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 import * as vscode from "vscode";
 import * as assert from "assert";
 import { cmd, cmdAtLine, getLine } from "./utils.test";
@@ -9,31 +11,31 @@ export async function cursorStage(): Promise<void> {
     await cmdAtLine(6, "fugitive.stage");
     assert.strictEqual(vscode.window.activeTextEditor?.selection.active.line, 6, "Cursor does not stay at line 7");
     await cmdAtLine(6, "fugitive.toggle"); // same as stage
-    assert.strictEqual(getLine(), 5, "Cursor does not stay in bounds of changes");
-    await cmdAtLine(5, "fugitive.stage");
-    assert.strictEqual(getLine(), 5, "Cursor does not stay at beginning of change category");
-    assert(true, "Cursor stage test not implemented");
+    assert.strictEqual(getLine(), 6, "Cursor does not stay in bounds of changes");
+    await cmdAtLine(6, "fugitive.stage");
+    assert.strictEqual(getLine(), 6, "Cursor does not stay at beginning of change category");
 }
 
 /**
  * Unstage all one by one in the staged area
  * Use the tree view
  * --------- Expected Initial Document Content -----------
-    00: Head: main
-    01: Merge: origin/main
-    02: Help: g h
-    03: 
-    04: Unstaged (1):
-    05: M unstaged.txt
-    06: 
-    07: Staged (4):
-    08: M staged.txt
-    09: A untracked1.txt
+    00: Repo: test-repo
+    01: Head: main
+    02: Merge: origin/main
+    03: Help: g h
+    04:
+    05: Unstaged (1):
+    06: M unstaged.txt
+    07:
+    08: Staged (4):
+    09: M staged.txt
+    10: A untracked1.txt
     >>: A untracked2.txt
-    11: A untracked3.txt
-    12: 
-    13: Unpushed to origin/main (1):
-    14: fbcd88e3 fix: set test basis
+    12: A untracked3.txt
+    13:
+    14: Unpushed to origin/main (1):
+    15: fbcd88e3 fix: set test basis
  */
 export async function cursorUnstage(): Promise<void> {
     await vscode.commands.executeCommand("fugitive.toggleView", "list");
@@ -56,7 +58,9 @@ export async function cursorUnstage(): Promise<void> {
 
     // find the line of the staged category
     const document = vscode.window.activeTextEditor?.document;
-    assert(document, "No active document");
+    if (!document) {
+        throw new Error("No active document");
+    }
     let line_of_header = document
         .getText()
         .split("\n")

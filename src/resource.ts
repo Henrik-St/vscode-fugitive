@@ -29,6 +29,7 @@ export type UnpushedType = { type: "Unpushed" } & ChangePayload;
 export type DirectoryType = { type: "DirectoryHeader" } & { path: string; changeType: ChangeType["type"] };
 
 export type ResourceType =
+    | { type: "RepoUI" }
     | { type: "HeadUI" }
     | { type: "MergeUI" }
     | { type: "HelpUI" }

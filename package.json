@@ -2,7 +2,7 @@
     "name": "vscode-fugitive",
     "displayName": "Fugitive for VS Code",
     "description": "This is a simple extension that adds a subset of the fugitive plugin to VS Code",
-    "version": "0.4.21",
+    "version": "0.5.0",
     "publisher": "hnrk-str",
     "private": true,
     "license": "MIT",
@@ -243,6 +243,11 @@
                 "when": "(vim.mode == 'Normal' || !vim.mode) && resourceScheme == fugitive && editorTextFocus"
             },
             {
+                "command": "fugitive.setRepo",
+                "key": "g w",
+                "when": "(vim.mode == 'Normal' || !vim.mode) && resourceScheme == fugitive && editorTextFocus"
+            },
+            {
                 "command": "fugitive.openFile",
                 "key": "shift+o",
                 "when": "(vim.mode == 'Normal' || !vim.mode) && resourceScheme == fugitive && editorTextFocus"
@@ -397,8 +402,9 @@
         "format": "prettier . --check",
         "watch": "tsc -watch -p ./",
         "tag": "git tag $npm_package_version",
-        "test": "vscode-test",
-        "test-install": "pnpm run vscode:package && code --install-extension $(ls ./*.vsix) && rm $(ls ./*.vsix)"
+        "test": "pnpm run compile && vscode-test",
+        "test-install": "pnpm run vscode:package && code --install-extension $(ls ./*.vsix) && rm $(ls ./*.vsix)",
+        "bump": "pnpm version $1"
     },
     "devDependencies": {
         "@eslint/eslintrc": "^3.3.3",
