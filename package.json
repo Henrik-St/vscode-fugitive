@@ -403,7 +403,8 @@
         "watch": "tsc -watch -p ./",
         "tag": "git tag $npm_package_version",
         "test": "pnpm run compile && vscode-test",
-        "test-install": "pnpm run vscode:package && code --install-extension $(ls ./*.vsix) && rm $(ls ./*.vsix)"
+        "test-install": "pnpm run vscode:package && code --install-extension $(ls ./*.vsix) && rm $(ls ./*.vsix)",
+        "bump": "pnpm version $1"
     },
     "devDependencies": {
         "@eslint/eslintrc": "^3.3.3",

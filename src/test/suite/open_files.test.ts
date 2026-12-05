@@ -22,7 +22,10 @@ export async function gitIgnore(): Promise<void> {
 
 export async function openDiff(): Promise<void> {
     const document = await getDocument();
-    const line = document.getText().split("\n").findIndex((text) => text.endsWith("unstaged.txt"));
+    const line = document
+        .getText()
+        .split("\n")
+        .findIndex((text) => text.endsWith("unstaged.txt"));
     assert.notStrictEqual(line, -1, "Unstaged file is not shown");
     await cmdAtLine(line, "fugitive.openDiff");
     await wait(500);
@@ -36,7 +39,10 @@ export async function openDiff(): Promise<void> {
 
 export async function openFile(): Promise<void> {
     const document = await getDocument();
-    const line = document.getText().split("\n").findIndex((text) => text.endsWith("staged.txt"));
+    const line = document
+        .getText()
+        .split("\n")
+        .findIndex((text) => text.endsWith("staged.txt"));
     assert.notStrictEqual(line, -1, "Staged file is not shown");
     await cmdAtLine(line, "fugitive.openFile");
     await wait(500);
